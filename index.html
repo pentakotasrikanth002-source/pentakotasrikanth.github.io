@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>మన పచ్చళ్ళ అంగడి (Pickle Store)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #fff8f0;
+            color: #333;
+        }
+        header {
+            background-color: #d32f2f;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        .pickle-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 280px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #ffe0b2;
+            transition: transform 0.2s;
+        }
+        .pickle-card:hover {
+            transform: translateY(-5px);
+        }
+        .pickle-icon {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+        .pickle-name {
+            font-size: 20px;
+            font-weight: bold;
+            color: #5d4037;
+            margin-bottom: 10px;
+        }
+        .pickle-price {
+            font-size: 18px;
+            color: #e65100;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .btn {
+            background-color: #388e3c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+        }
+        .btn:hover {
+            background-color: #2e7d32;
+        }
+        .cart-section {
+            max-width: 600px;
+            margin: 40px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-top: 5px solid #d32f2f;
+        }
+        .cart-section h2 {
+            margin-bottom: 15px;
+            color: #d32f2f;
+            text-align: center;
+        }
+        #cart-items {
+            list-style: none;
+            margin-bottom: 15px;
+        }
+        #cart-items li {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .total {
+            font-size: 20px;
+            font-weight: bold;
+            text-align: right;
+            color: #333;
+        }
+        .order-btn {
+            background-color: #d32f2f;
+            margin-top: 15px;
+        }
+        .order-btn:hover {
+            background-color: #b71c1c;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        🌶️ మన పచ్చళ్ళ అంగడి (Fresh & Tasty Pickles) 🍋
+    </header>
+
+    <div class="container">
+        <div class="pickle-card">
+            <div class="pickle-icon">🍋</div>
+            <div class="pickle-name">నిమ్మకాయ పచ్చడి</div>
+            <div class="pickle-price">₹15</div>
+            <button class="btn" onclick="addToCart('నిమ్మకాయ పచ్చడి', 15)">కార్ట్‌కి చేర్చు</button>
+        </div>
+
+        <div class="pickle-card">
+            <div class="pickle-icon">🍅</div>
+            <div class="pickle-name">టమాటా పచ్చడి</div>
+            <div class="pickle-price">₹20</div>
+            <button class="btn" onclick="addToCart('టమాటా పచ్చడి', 20)">కార్ట్‌కి చేర్చు</button>
+        </div>
+
+        <div class="pickle-card">
+            <div class="pickle-icon">🥭</div>
+            <div class="pickle-name">మామిడికాయ పచ్చడి</div>
+            <div class="pickle-price">₹20</div>
+            <button class="btn" onclick="addToCart('మామిడికాయ పచ్చడి', 20)">కార్ట్‌కి చేర్చు</button>
+        </div>
+
+        <div class="pickle-card">
+            <div class="pickle-icon">🍯</div>
+            <div class="pickle-name">తీపి మామిడికాయ పచ్చడి</div>
+            <div class="pickle-price">₹20</div>
+            <button class="btn" onclick="addToCart('తీపి మామిడికాయ పచ్చడి', 20)">కార్ట్‌కి చేర్చు</button>
+        </div>
+
+        <div class="pickle-card">
+            <div class="pickle-icon">🌳</div>
+            <div class="pickle-name">ఉసిరికాయ పచ్చడి</div>
+            <div class="pickle-price">₹20</div>
+            <button class="btn" onclick="addToCart('ఉసిరికాయ పచ్చడి', 20)">కార్ట్‌కి చేర్చు</button>
+        </div>
+    </div>
+
+    <div class="cart-section">
+        <h2>🛒 మీ షాపింగ్ కార్ట్</h2>
+        <ul id="cart-items">
+            <p style="color: #777; text-align: center;" id="empty-msg">కార్ట్ ఖాళీగా ఉంది</p>
+        </ul>
+        <div class="total">మొత్తం ధర: ₹<span id="total-price">0</span></div>
+        <button class="btn order-btn" onclick="checkout()">ఇప్పుడే ఆర్డర్ చేయండి</button>
+    </div>
+
+    <script>
+        let cart = [];
+        let total = 0;
+
+        function addToCart(name, price) {
+            // ఖాళీ మెసేజ్ తీసేయడానికి
+            document.getElementById('empty-msg').style.display = 'none';
+            
+            cart.push({name, price});
+            total += price;
+            updateCart();
+        }
+
+        function updateCart() {
+            const cartList = document.getElementById('cart-items');
+            const totalSpan = document.getElementById('total-price');
+            
+            // పాత లిస్ట్ క్లియర్ చేయడం
+            cartList.innerHTML = '';
+            
+            cart.forEach((item) => {
+                const li = document.createElement('li');
+                li.innerHTML = `<span>${item.name}</span> <span>冲${item.price}</span>`;
+                cartList.appendChild(li);
+            });
+            
+            totalSpan.innerText = total;
+        }
+
+        function checkout() {
+            if(cart.length === 0) {
+                alert('దయచేసి ముందుగా ఏదైనా పచ్చడిని కార్ట్‌లోకి చేర్చండి!');
+            } else {
+                alert('ధన్యవాదాలు! మీ ఆర్డర్ విజయవంతంగా నమోదైంది. మొత్తం బిల్లు: ₹' + total);
+                cart = [];
+                total = 0;
+                document.getElementById('cart-items').innerHTML = '<p style="color: #777; text-align: center;" id="empty-msg">కార్ట్ ఖాళీగా ఉంది</p>';
+                document.getElementById('total-price').innerText = '0';
+            }
+        }
+    </script>
+
+</body>
+</html>
